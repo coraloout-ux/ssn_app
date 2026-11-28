@@ -10614,6 +10614,13 @@ async function createWindow(args, reuse = false, mainApp = false) {
                 return { action: 'deny' };
             }
 
+            try {
+                if (global.__minimalDockRoot && isSocialStreamRemoteUrl(url) && matchesSocialStreamPagePath(url, "dock")) {
+                    const u = new URL(url);
+                    const local = path.join(global.__minimalDockRoot, "dock.html");
+                    if (require("fs").existsSync(local)) url = pathToFileURL(local).href + u.search + u.hash;
+                }
+            } catch (_) { }
             var frame = !shouldUseFramelessForUrl(url);
             log(url);
             if ((isSocialStreamRemoteUrl(url) && matchesSocialStreamPagePath(url, "chathistory")) || (url == "./chathistory.html")) {
@@ -18261,6 +18268,8 @@ app.whenReady().then(async function () {
     //app.allowRendererProcessReuse = false;
     // The app shell has no light theme; keep embedded pages (menu, dock) in step with it.
     try { electron.nativeTheme.themeSource = "dark"; } catch (_) { }
+    // Open the Dashboard (dock) from the bundled, themed copy instead of the hosted page.
+    try { const r = await resolveBundledSocialStreamRoot("main"); if (r) global.__minimalDockRoot = r; } catch (_) { }
     log("APP READY");
 
     if (await handlePendingPortableMigration()) return;
