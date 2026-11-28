@@ -18259,6 +18259,8 @@ function saveCachedStateAtomic(state) {
 
 app.whenReady().then(async function () {
     //app.allowRendererProcessReuse = false;
+    // The app shell has no light theme; keep embedded pages (menu, dock) in step with it.
+    try { electron.nativeTheme.themeSource = "dark"; } catch (_) { }
     log("APP READY");
 
     if (await handlePendingPortableMigration()) return;

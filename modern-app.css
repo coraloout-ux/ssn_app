@@ -1,0 +1,159 @@
+/*
+ * Modern theme for the desktop app shell (index.html).
+ * A pure CSS layer on top of main.css: it overrides the app's design tokens and
+ * a handful of component skins. Remove its <link> to get the original look back.
+ * Link this file LAST in <head>.
+ */
+
+:root:root {
+    --bg-deep: #0f1116;
+    --bg-base: #12151c;
+    --bg-surface: #171a22;
+    --bg-raised: #1e222c;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+
+    --accent: #8aa4ff;
+    --accent-hover: #a3b8ff;
+    --accent-green: #5fd08d;
+    --accent-green-dim: rgba(95, 208, 141, 0.14);
+    --accent-red: #ff8a80;
+    --accent-amber: #f5c542;
+    --focus-ring: #8aa4ff;
+
+    --text-primary: #e8eaef;
+    --text-secondary: #a3abba;
+    --text-muted: #8d95a5;
+
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-default: rgba(255, 255, 255, 0.12);
+    --border-accent: rgba(138, 164, 255, 0.45);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    --shadow-sm: none;
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+    --m-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+html, body {
+    font-family: var(--m-font);
+    -webkit-font-smoothing: antialiased;
+}
+/* one flat background instead of the blue gradient */
+body { background: var(--bg-deep); }
+
+/* ---------- Top navigation: text tabs, one accent underline ---------- */
+#main-navigation {
+    background: var(--bg-base);
+    backdrop-filter: none;
+    box-shadow: none;
+    border-bottom: 1px solid var(--border-subtle);
+}
+#main-navigation a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    border: 0;
+    border-radius: 0;
+    padding: 8px 10px;
+    border-bottom: 2px solid transparent;
+}
+#main-navigation a:hover { background: transparent; color: var(--text-primary); }
+#main-navigation a.active {
+    background: transparent;
+    color: var(--text-primary);
+    border: 0;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ---------- "Add source" rail ---------- */
+.addnew {
+    background: var(--bg-base) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
+}
+.addnew p {
+    color: var(--text-muted) !important;
+    font-size: 11px;
+    font-weight: 500;
+    text-shadow: none;
+}
+.addnew button {
+    background: transparent !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+    font-size: 12px;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+.addnew button:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-default) !important;
+    transform: none;
+    box-shadow: none !important;
+}
+
+/* ---------- Source cards ---------- */
+#sources .sources-heading { font-weight: 650; letter-spacing: -0.01em; }
+.sources-label { color: var(--text-muted); }
+.entry {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: none;
+}
+.entry:hover {
+    background: var(--bg-surface);
+    border-color: var(--border-default);
+    box-shadow: none;
+}
+
+/* ---------- Buttons ---------- */
+.entry button {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.entry button:hover {
+    background: var(--bg-hover);
+    border-color: var(--text-muted) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Inputs ---------- */
+input[type="text"], input[type="search"], input[type="number"], input[type="password"],
+input[type="url"], textarea, select {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+}
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(138, 164, 255, 0.22);
+}
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- Scrollbars ---------- */
+* { scrollbar-color: #3a4150 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: #3a4150;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *:before, *:after { transition: none !important; animation: none !important; }
+}
